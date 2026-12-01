@@ -45,7 +45,6 @@ class HomePage extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF4E342E)),
                 ),
                 subtitle: Text(
-                  // Memanggil format rupiah lewat controller
                   controller.formatRupiah(makanan.hargaMakanan),
                   style: TextStyle(color: Colors.brown[600], fontWeight: FontWeight.w600),
                 ),

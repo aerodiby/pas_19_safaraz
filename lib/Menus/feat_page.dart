@@ -34,10 +34,6 @@ class FeatPage extends StatelessWidget {
             final team = controller.listteamModel.value?.teams[index];
             
             String imageUrl = team?.strBadge ?? "";
-            if (imageUrl.startsWith("http://")) {
-              imageUrl = imageUrl.replaceAll("http://", "https://");
-            }
-
             return Card(
               color: Colors.white,
               elevation: 3,

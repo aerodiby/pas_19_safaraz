@@ -47,7 +47,6 @@ class DetailMakananPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      // Memanggil format rupiah lewat controller
                       controller.formatRupiah(controller.makanan.hargaMakanan),
                       style: TextStyle(fontSize: 18, color: Colors.brown[700], fontWeight: FontWeight.w600),
                     ),

@@ -18,8 +18,8 @@ class MainMenuPage extends StatelessWidget {
         ),
         bottomNavigationBar: BottomNavigationBar(
           backgroundColor: Colors.white,
-          selectedItemColor: const Color(0xFF5D4037), // Coklat saat dipilih
-          unselectedItemColor: Colors.brown[300], // Krem coklat
+          selectedItemColor: const Color(0xFF5D4037), 
+          unselectedItemColor: Colors.brown[300],
           onTap: mainMenuCtr.changePage,
           currentIndex: mainMenuCtr.selectedIndex.value,
           elevation: 10,

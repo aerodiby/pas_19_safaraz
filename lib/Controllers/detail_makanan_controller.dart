@@ -12,7 +12,6 @@ class DetailMakananController extends GetxController {
   var total = 0.0.obs;
   var isCalculated = false.obs;
 
-  // Fungsi format Rupiah di dalam Controller
   String formatRupiah(double angka) {
     String hasil = angka.toInt().toString();
     hasil = hasil.replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');

@@ -44,7 +44,6 @@ class Team {
         idTeam: json["idTeam"]?.toString() ?? "",
         strTeam: json["strTeam"]?.toString() ?? "",
         strStadium: json["strStadium"]?.toString() ?? "",
-        // Pengamanan ekstra: baca dari strTeamBadge, jika kosong coba strBadge atau strTeamLogo
         strBadge: json["strTeamBadge"]?.toString() ??
             json["strBadge"]?.toString() ??
             json["strTeamLogo"]?.toString() ??

@@ -3,7 +3,6 @@ import 'package:pas_19_safaraz/Models/makanan_model.dart';
 
 class HomeController extends GetxController {
   
-  // Fungsi format Rupiah di dalam Controller
   String formatRupiah(double angka) {
     String hasil = angka.toInt().toString();
     hasil = hasil.replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');
