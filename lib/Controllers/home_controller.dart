@@ -3,13 +3,13 @@ import 'package:pas_19_safaraz/Models/makanan_model.dart';
 
 class HomeController extends GetxController {
   
-  // Fungsi format Rupiah di dalam Controller
   String formatRupiah(double angka) {
     String hasil = angka.toInt().toString();
     hasil = hasil.replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');
     return "Rp $hasil,00";
   }
 
+  // --- DATA MAKANAN (Tetap sama) ---
   RxList<MakananModel> listMakanan = [
     MakananModel(
       namaMakanan: "Nasi Goreng Spesial",
@@ -42,4 +42,59 @@ class HomeController extends GetxController {
       deskripsi: "Minuman teh melati segar dengan gula asli dan es batu kristal.",
     ),
   ].obs;
+
+  // --- SISTEM KERANJANG & MATEMATIKA ---
+  
+  // Menyimpan data { Makanan: Jumlah }
+  RxMap<MakananModel, int> keranjang = <MakananModel, int>{}.obs;
+
+  void tambahKeKeranjang(MakananModel makanan) {
+    if (keranjang.containsKey(makanan)) {
+      keranjang[makanan] = keranjang[makanan]! + 1;
+    } else {
+      keranjang[makanan] = 1;
+    }
+  }
+
+  void kurangiDariKeranjang(MakananModel makanan) {
+    if (keranjang.containsKey(makanan) && keranjang[makanan]! > 0) {
+      keranjang[makanan] = keranjang[makanan]! - 1;
+      if (keranjang[makanan] == 0) {
+        keranjang.remove(makanan); // Hapus dari keranjang jika jumlahnya 0
+      }
+    }
+  }
+
+  // Menghitung Subtotal
+  double get subTotal {
+    double total = 0;
+    keranjang.forEach((makanan, jumlah) {
+      total += (makanan.hargaMakanan * jumlah);
+    });
+    return total;
+  }
+
+  // Menghitung PPN 5%
+  double get ppn => subTotal * 0.05;
+
+  // Menentukan Persentase Diskon berdasarkan Syarat Soal Matematika
+  double get persenDiskon {
+    if (subTotal == 0) return 0.0;
+    if (subTotal < 500000) {
+      return 0.03; // Diskon 3%
+    } else if (subTotal >= 500000 && subTotal <= 1000000) {
+      return 0.04; // Diskon 4%
+    } else {
+      return 0.05; // Diskon 5%
+    }
+  }
+
+  // Mengambil String untuk UI (contoh: "3%")
+  String get teksPersenDiskon => "${(persenDiskon * 100).toInt()}%";
+
+  // Menghitung Nominal Diskon
+  double get nominalDiskon => subTotal * persenDiskon;
+
+  // Menghitung Total Akhir
+  double get totalBayar => subTotal + ppn - nominalDiskon;
 }
