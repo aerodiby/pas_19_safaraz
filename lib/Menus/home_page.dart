@@ -51,7 +51,6 @@ class HomePage extends StatelessWidget {
                       style: TextStyle(color: Colors.brown[600], fontWeight: FontWeight.w600),
                     ),
                     
-                    // PERBAIKAN: Membungkus bagian angka (jumlah) dengan Obx sendiri agar reaktif
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -60,7 +59,6 @@ class HomePage extends StatelessWidget {
                           onPressed: () => controller.kurangiDariKeranjang(makanan),
                         ),
                         Obx(() => Text(
-                          // Angka ini sekarang akan langsung berubah saat ditekan
                           '${controller.keranjang[makanan] ?? 0}',
                           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF4E342E)),
                         )),
@@ -93,11 +91,9 @@ class HomePage extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  // --- TAMBAHAN BARU: Menampilkan Rincian Detail Item Makanan ---
                   const Text("Rincian Pesanan:", style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF4E342E))),
                   const SizedBox(height: 8),
                   
-                  // Looping untuk membuat baris detail per item makanan yang ada di keranjang
                   ...controller.keranjang.entries.map((entry) {
                     final makanan = entry.key;
                     final jumlah = entry.value;
@@ -126,7 +122,6 @@ class HomePage extends StatelessWidget {
                     padding: EdgeInsets.symmetric(vertical: 8),
                     child: Divider(color: Colors.brown, thickness: 0.5),
                   ),
-                  // --- Akhir Tambahan Rincian Pesanan ---
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -165,6 +160,38 @@ class HomePage extends StatelessWidget {
                       ),
                     ],
                   ),
+                  
+                  const SizedBox(height: 16), // Jarak sebelum tombol checkout
+
+                  // --- TAMBAHAN BARU: Tombol Checkout ---
+                  ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF5D4037),
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onPressed: () {
+                      // Menampilkan pesan sukses
+                      Get.snackbar(
+                        "Pembayaran Berhasil!", 
+                        "Pesanan Anda sedang diproses.",
+                        backgroundColor: Colors.green[700],
+                        colorText: Colors.white,
+                        snackPosition: SnackPosition.TOP,
+                        margin: const EdgeInsets.all(12),
+                        icon: const Icon(Icons.check_circle, color: Colors.white),
+                      );
+                      // Mengosongkan keranjang
+                      controller.keranjang.clear();
+                    },
+                    child: const Text(
+                      "CHECKOUT SEKARANG", 
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)
+                    ),
+                  ),
+                  // --- Akhir Tombol Checkout ---
+
                 ],
               ),
             );
