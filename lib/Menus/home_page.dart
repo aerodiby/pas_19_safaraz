@@ -8,50 +8,54 @@ class HomePage extends StatelessWidget {
 
   final controller = Get.put(HomeController());
 
- @override
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("List Makanan")),
-      body: Container(
-        margin: EdgeInsets.all(10),
-        child: Obx(
-          () => ListView.builder(
-            itemCount: controller.listMakanan.length,
-            itemBuilder: (context, index) {
-              final makanan = controller.listMakanan[index];
-              return Dismissible(
-                key: ValueKey(makanan.namaMakanan),
-                direction: DismissDirection.startToEnd,
-                background: Container(
-                  color: Colors.red,
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.only(left: 20),
-                  child: const Icon(Icons.delete, color: Colors.white),
-                ),
-
-                child: InkWell(
-                  onTap: () {
-                    Get.toNamed(
-                      Routes.detailMakananPage,
-                      arguments: {"makanan": makanan},
-                    );
-                  },
-                  child: Card(
-                    child: ListTile(
-                      title: Text(makanan.namaMakanan),
-                      subtitle: Text("Rp. " + makanan.hargaMakanan.toString()),
-                      trailing: Icon(Icons.arrow_forward_ios),
-                      leading: Image.network(
-                        makanan.imageUrl,
-                        height: 50,
-                        width: 50,
-                      ),
-                    ),
+      backgroundColor: const Color(0xFFF7F3E9),
+      appBar: AppBar(
+        title: const Text("Katalog Kuliner"),
+        backgroundColor: const Color(0xFF4E342E),
+        foregroundColor: Colors.white,
+        elevation: 0,
+      ),
+      body: Obx(
+        () => ListView.builder(
+          padding: const EdgeInsets.all(12),
+          itemCount: controller.listMakanan.length,
+          itemBuilder: (context, index) {
+            final makanan = controller.listMakanan[index];
+            return Card(
+              color: Colors.white,
+              elevation: 3,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+              margin: const EdgeInsets.only(bottom: 12),
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(12),
+                leading: ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: Image.network(
+                    makanan.imageUrl,
+                    height: 60,
+                    width: 60,
+                    fit: BoxFit.cover,
                   ),
                 ),
-              );
-            },
-          ),
+                title: Text(
+                  makanan.namaMakanan,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF4E342E)),
+                ),
+                subtitle: Text(
+                  // Memanggil format rupiah lewat controller
+                  controller.formatRupiah(makanan.hargaMakanan),
+                  style: TextStyle(color: Colors.brown[600], fontWeight: FontWeight.w600),
+                ),
+                trailing: const Icon(Icons.arrow_forward_ios, color: Colors.brown, size: 18),
+                onTap: () {
+                  Get.toNamed(Routes.detailMakananPage, arguments: {"makanan": makanan});
+                },
+              ),
+            );
+          },
         ),
       ),
     );

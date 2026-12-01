@@ -1,4 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/bin/common_patch.dart';
 
 import 'package:get/get.dart';
 import 'package:pas_19_safaraz/Menus/feat_page.dart';

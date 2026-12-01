@@ -2,48 +2,44 @@ import 'package:get/get.dart';
 import 'package:pas_19_safaraz/Models/makanan_model.dart';
 
 class HomeController extends GetxController {
+  
+  // Fungsi format Rupiah di dalam Controller
+  String formatRupiah(double angka) {
+    String hasil = angka.toInt().toString();
+    hasil = hasil.replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');
+    return "Rp $hasil,00";
+  }
+
   RxList<MakananModel> listMakanan = [
     MakananModel(
-      namaMakanan: "Soto Ayam Lamongan",
-      hargaMakanan: 15000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4fS3zkbkVTKO8wmjIa3_woMyg3BOPPz25oceaR9UdMQ&s=10",
-      deskripsi: "Soto ayam khas Lamongan dengan kuah kuning kaya rempah yang gurih dan hangat. Disajikan lengkap dengan suwiran daging ayam empuk, soun, tauge, taburan bubuk koya gurih, serta perasan jeruk nipis dan sambal pedas.",
+      namaMakanan: "Nasi Goreng Spesial",
+      hargaMakanan: 25000,
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQQlRIwd0bChe0Ek7T1i6mJcvSUUYCHYwI6kqy6TprQ&s=10",
+      deskripsi: "Nasi goreng bumbu rempah dengan telur mata sapi, ayam suwir, dan kerupuk.",
     ),
     MakananModel(
-      namaMakanan: "Nasi Goreng Spesial",
-      hargaMakanan: 18000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlQQlRIwd0bChe0Ek7T1i6mJcvSUUYCHYwI6kqy6TprQ&s=10",
-      deskripsi: "Nasi goreng beraroma smoky khas wajan panas, dipadukan bumbu racikan tradisional manis gurih. Dilengkapi potongan daging ayam, sosis, bakso, telur mata sapi setengah matang, acar segar, dan kerupuk renyah.",
+      namaMakanan: "Ayam Bakar Madu",
+      hargaMakanan: 30000,
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLVQGaOJg4n1Ol3xA8TC57DYIa11X9E7Mhus5ByZXSjQ&s=10",
+      deskripsi: "Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.",
     ),
     MakananModel(
       namaMakanan: "Sate Ayam Madura",
-      hargaMakanan: 22000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-9-ZBb3EUrl-W6hGto151fV2DK0BQQbJtxxZbMyxdnQ&s=10",
-      deskripsi: "Potongan daging ayam pilihan yang dimarinasi bumbu ketumbar dan dibakar sempurna di atas arang. Disiram bumbu kacang kental bercita rasa manis gurih, kecap manis premium, irisan bawang merah segar, dan potongan cabai rawit.",
+      hargaMakanan: 28000,
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-9-ZBb3EUrl-W6hGto151fV2DK0BQQbJtxxZbMyxdnQ&s=10",
+      deskripsi: "10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.",
     ),
     MakananModel(
-      namaMakanan: "Rendang Daging Sapi",
-      hargaMakanan: 25000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9M10L-x0uAEpuZQpvJ6np_0xc2OwW6joxLwOkDUO4YA&s",
-      deskripsi: "Olahan daging sapi empuk khas Minangkabau yang dimasak perlahan bersama santan kelapa murni dan aneka rempah pilihan hingga bumbunya meresap pekat dan berwarna cokelat kehitaman yang kaya rasa.",
+      namaMakanan: "Mie Ayam Bakso",
+      hargaMakanan: 20000,
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9MmbT_ObDlNg7hrzsc7MnW4NbfOwt_hgHCXLP2dxMbQ&s=10",
+      deskripsi: "Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.",
     ),
     MakananModel(
-      namaMakanan: "Bakso Kuah Urat",
-      hargaMakanan: 16000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9MmbT_ObDlNg7hrzsc7MnW4NbfOwt_hgHCXLP2dxMbQ&s=10",
-      deskripsi: "Sajian bakso urat berdaging tebal dan bertekstur kenyal nikmat, berpadu dengan kuah kaldu sapi bening yang gurih beraroma bawang putih. Dihidangkan bersama mie kuning, bihun, tahu baso, seledri, dan pangsit goreng.",
-    ),
-    MakananModel(
-      namaMakanan: "Ayam Geprek Sambal Bawang",
-      hargaMakanan: 14000,
-      imageUrl:
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROK6x8o0Dp3VWU45cp2w0xy0Su9A4HW535kF4vYhuC6Q&s=10",
-      deskripsi: "Ayam goreng tepung renyah keemasan bertekstur crispy yang digeprek langsung bersama ulekan kasar cabai rawit pedas dan bawang putih segar yang disiram minyak panas aromatik.",
+      namaMakanan: "Es Teh Manis Jumbo",
+      hargaMakanan: 8000,
+      imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRC909gLFFmX-51p_BopZrjbDwEjZyYv-yvBRVzHQ-aUw&s=10",
+      deskripsi: "Minuman teh melati segar dengan gula asli dan es batu kristal.",
     ),
   ].obs;
 }
